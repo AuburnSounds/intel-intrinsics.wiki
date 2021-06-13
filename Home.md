@@ -2,7 +2,7 @@
 
 ## Order of intrinsics
 
-Intrinsics should be sorted with the same order as the Intel Intrinsics Guide:
+Intrinsics should be sorted in a file in the same order as the Intel Intrinsics Guide:
 
 - See: https://software.intel.com/sites/landingpage/IntrinsicsGuide/
 
@@ -13,18 +13,31 @@ Intrinsics should _always_ work with all compilers, in x86 32-bit and 64-bit tar
 Often, the implementation of intrinsics can be shared between compilers, but often it cannot.
 
 ```d
+static if(DMD_with_DSIMD) // DMD D_SIMD version, currently disabled. To test it, turn `SSESizedVectorsAreEmulated` to false;
+{
+    // DMD D_SIMD implementation
+}
 static if(GDC_with_SSE2) // GDC version, guarded by effective use of 
 {
     // GDC x86_64 implementation
 }
-else version(LDC)
+else static if (LDC_with_SSE2)
 {
     // LDC implementation
+}
+else static if (LDC_with_ARM64)
+{
+    // ARM64 + LDC implementation
+}
+else static if (LDC_with_ARM32)
+{
+    // (optional) If you are interested in ARM32.
 }
 else
 {
     // Fallback implementation, 
     // used by DMD and GDC x86 implementation
+    // Also used by LDC and GDC with the instruction sets disabled.
 }
 unittest
 {
