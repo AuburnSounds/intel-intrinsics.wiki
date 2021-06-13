@@ -59,3 +59,12 @@ All new or touched intrinsics should be covered by unittests.
 - When you use a **builtin**, make sure it exists over a large range of existing LDC versions. When it does, do use it though.
 - `nothrow @nogc`. All new intrinsics should be as @trusted if possible, if they they cannot produce a memory safety error. This is WIP.
 - **Basically, it's best to test every path in https://d.godbolt.org/**
+
+## Conditions for merging
+
+To be merged a PR:
+
+- need one unittest per intrinsic
+- need a slow path that works on all compilers
+- fast paths (actual intrinsics) can be added later, but is probably your real interest ^^
+- follows recommendations on this page.
