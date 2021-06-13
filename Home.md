@@ -1,5 +1,7 @@
 # Contributing guidelines
 
+Welcome to `intel-intrincs`! This is a fun, but very detailed-oriented library to contribute for.
+
 ## Order of intrinsics
 
 Intrinsics should be sorted in a file in the same order as the Intel Intrinsics Guide:
@@ -17,7 +19,7 @@ static if(DMD_with_DSIMD) // DMD D_SIMD version, currently disabled. To test it,
 {
     // DMD D_SIMD implementation
 }
-static if(GDC_with_SSE2) // GDC version, guarded by effective use of 
+else static if(GDC_with_SSE2) // GDC version, guarded by effective use of 
 {
     // GDC x86_64 implementation
 }
