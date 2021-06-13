@@ -57,7 +57,7 @@ All new or touched intrinsics should be covered by unittests.
 - Use `vec.ptr[ind] = stuff;` for assignment of one vector element, as this keeps compatibility with the older GDC found in Travis CI.
 - Using intel-intrinsics should **not** lead to MMX instructions being generated (as it incurs annoying FPU/MMX transitions). Often, a reasonably fast equivalent exist using higher intruction sets.
 - When you use a **builtin**, make sure it exists over a large range of existing LDC versions. When it does, do use it though.
-- `nothrow @nogc`. All new intrinsics should be as @trusted if possible, if they they cannot produce a memory safety error. This is WIP.
+- `nothrow @nogc`. All new intrinsics should be as `@trusted` if possible, if they they cannot produce a memory safety error. This is WIP. Getting `@safe` is rarely possible because of the many implementation pathes.
 - **Basically, it's best to test every path in https://d.godbolt.org/**
 
 ## Conditions for merging
