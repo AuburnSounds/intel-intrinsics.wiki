@@ -58,4 +58,4 @@ All new or touched intrinsics should be covered by unittests.
 - Using intel-intrinsics should **not** lead to MMX instructions being generated (as it incurs annoying FPU/MMX transitions). Often, a reasonably fast equivalent exist using higher intruction sets.
 - When you use a **builtin**, make sure it exists over a large range of existing LDC versions. When it does, do use it though.
 - `nothrow @nogc`. All new intrinsics should be as @trusted if possible, if they they cannot produce a memory safety error. This is WIP.
-- **Basically, it's best to test every path in d.godbolt.org**
+- **Basically, it's best to test every path in https://d.godbolt.org/**
